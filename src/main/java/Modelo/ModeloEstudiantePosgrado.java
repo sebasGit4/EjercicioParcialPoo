@@ -10,5 +10,19 @@ package Modelo;
  */
 //herencia
 public class ModeloEstudiantePosgrado extends ModeloEstudiante {
-    
+    // atributo adicional exclusivo de posgrado
+
+    private double coeficienteInvestigacion;
+
+    public ModeloEstudiantePosgrado() {
+        super(); // llamar al constructor del padre
+    }
+
+    public double getCoeficienteInvestigacion() {
+        return coeficienteInvestigacion;
+    }
+
+    public void setCoeficienteInvestigacion(double c) {
+        this.coeficienteInvestigacion = c;
+    }
 }
