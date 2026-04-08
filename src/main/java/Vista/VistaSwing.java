@@ -8,13 +8,33 @@ package Vista;
  *
  * @author sebas
  */
+import Modelo.ModeloEstudiante;
+import Modelo.ModeloEstudiantePosgrado;
+import Modelo.ModeloOrdenador;
+import javax.swing.table.DefaultTableModel;
+
 public class VistaSwing extends javax.swing.JFrame {
+
+    // Atributos de lógica
+    private ModeloEstudiante[] estudiantes;
+    private int totalEstudiantes = 0;
+    private int estudiantesRegistrados = 0;
+    private ModeloOrdenador ordenador = new ModeloOrdenador();
 
     /**
      * Creates new form VistaSwing
      */
     public VistaSwing() {
         initComponents();
+
+        // Ocultar coef al inicio
+        lblCoef.setVisible(false);
+        fldCoef.setVisible(false);
+
+        // Mostrar solo registro al inicio
+        panelRegistro.setVisible(true);
+        panelListado.setVisible(false);
+        panelAcciones.setVisible(false);
     }
 
     /**
@@ -26,21 +46,687 @@ public class VistaSwing extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable2 = new javax.swing.JTable();
+        jPanel1 = new javax.swing.JPanel();
+        jPanel2 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jPanel3 = new javax.swing.JPanel();
+        panelRegistro = new javax.swing.JPanel();
+        lblCantidad = new javax.swing.JLabel();
+        spnCantidad = new javax.swing.JSpinner();
+        lblTipo = new javax.swing.JLabel();
+        cmbTipo = new javax.swing.JComboBox<>();
+        lblNombre = new javax.swing.JLabel();
+        txtNombre = new javax.swing.JTextField();
+        lblSoftware = new javax.swing.JLabel();
+        fldSoftware = new javax.swing.JFormattedTextField();
+        lblHardware = new javax.swing.JLabel();
+        fldHardware = new javax.swing.JFormattedTextField();
+        lblMate = new javax.swing.JLabel();
+        fldMate = new javax.swing.JFormattedTextField();
+        lblCoef = new javax.swing.JLabel();
+        fldCoef = new javax.swing.JFormattedTextField();
+        btnRegistrar = new javax.swing.JButton();
+        lblCodigoAsignado = new javax.swing.JLabel();
+        panelListado = new javax.swing.JPanel();
+        tblEstudiantes = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        lblFiltro = new javax.swing.JLabel();
+        fldNotaLimite = new javax.swing.JFormattedTextField();
+        btnFiltrar = new javax.swing.JButton();
+        scrollFiltro = new javax.swing.JScrollPane();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTable3 = new javax.swing.JTable();
+        panelAcciones = new javax.swing.JPanel();
+        lblIncremento = new javax.swing.JLabel();
+        fldIncremento = new javax.swing.JFormattedTextField();
+        btnIncrementar = new javax.swing.JButton();
+        jSeparator1 = new javax.swing.JSeparator();
+        lblCodMod = new javax.swing.JLabel();
+        txtCodMod = new javax.swing.JTextField();
+        lblNotaMod = new javax.swing.JLabel();
+        cmbNotaMod = new javax.swing.JComboBox<>();
+        fldNuevaNota = new javax.swing.JFormattedTextField();
+        btnModificar = new javax.swing.JButton();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        txtMensajes = new javax.swing.JTextArea();
+        jPanel4 = new javax.swing.JPanel();
+        btnRegistro = new javax.swing.JButton();
+        btnListado = new javax.swing.JButton();
+        btnAcciones = new javax.swing.JButton();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane1.setViewportView(jTable2);
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Sistema de Estudiantes");
+
+        jPanel2.setBackground(new java.awt.Color(51, 51, 255));
+
+        jLabel1.setText("SISTEMA DE GESTIÓN DE ESTUDIANTES");
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 222, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(396, 396, 396))
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(17, Short.MAX_VALUE))
         );
+
+        jPanel3.setLayout(new java.awt.CardLayout());
+
+        panelRegistro.setBackground(new java.awt.Color(204, 255, 204));
+
+        lblCantidad.setText("Cantidad estudiantes:");
+
+        lblTipo.setText("Tipo de estudiante:");
+
+        cmbTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pregrado", "Posgrado", " " }));
+        cmbTipo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbTipoActionPerformed(evt);
+            }
+        });
+
+        lblNombre.setText("Nombre:");
+
+        lblSoftware.setText("Nota Software:");
+
+        fldSoftware.setText("Nota (0,0 - 5,0)");
+
+        lblHardware.setText("Nota Hardware:");
+
+        fldHardware.setText("Nota (0,0 - 5,0)");
+
+        lblMate.setText("Nota Matemáticas:");
+
+        fldMate.setText("Nota (0,0 - 5,0)");
+
+        lblCoef.setText("Coeficiente investigación:");
+
+        fldCoef.setText("(Solo para posgrado)");
+
+        btnRegistrar.setText("Registrar Estudiante");
+        btnRegistrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRegistrarActionPerformed(evt);
+            }
+        });
+
+        lblCodigoAsignado.setText("Código asignado:");
+
+        javax.swing.GroupLayout panelRegistroLayout = new javax.swing.GroupLayout(panelRegistro);
+        panelRegistro.setLayout(panelRegistroLayout);
+        panelRegistroLayout.setHorizontalGroup(
+            panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelRegistroLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(panelRegistroLayout.createSequentialGroup()
+                        .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblTipo, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblSoftware, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblHardware, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblMate, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblCoef))
+                        .addGap(4, 4, 4)
+                        .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(panelRegistroLayout.createSequentialGroup()
+                                .addGap(1, 1, 1)
+                                .addComponent(fldCoef, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(fldMate, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(fldHardware, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(fldSoftware, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(spnCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cmbTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(lblCodigoAsignado, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnRegistrar))
+                .addContainerGap(72, Short.MAX_VALUE))
+        );
+        panelRegistroLayout.setVerticalGroup(
+            panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelRegistroLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblCantidad)
+                    .addComponent(spnCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(9, 9, 9)
+                .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblTipo)
+                    .addComponent(cmbTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblNombre)
+                    .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblSoftware)
+                    .addComponent(fldSoftware, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblHardware)
+                    .addComponent(fldHardware, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblMate)
+                    .addComponent(fldMate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblCoef)
+                    .addComponent(fldCoef, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(12, 12, 12)
+                .addComponent(btnRegistrar)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblCodigoAsignado)
+                .addContainerGap(78, Short.MAX_VALUE))
+        );
+
+        lblCantidad.getAccessibleContext().setAccessibleName("lblCantidad");
+        spnCantidad.getAccessibleContext().setAccessibleName("spnCantidad");
+        lblTipo.getAccessibleContext().setAccessibleName("lblTipo");
+        cmbTipo.getAccessibleContext().setAccessibleName("cmbTipo");
+
+        panelListado.setBackground(new java.awt.Color(255, 204, 204));
+
+        tblEstudiantes.setToolTipText("");
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "Código", "Tipo", "Nombre", "Software", "Hardware", "Matemáticas", "Definitiva", "Estado"
+            }
+        ));
+        tblEstudiantes.setViewportView(jTable1);
+
+        lblFiltro.setText("Nota limite: ");
+
+        fldNotaLimite.setText("(0,0 - 5,0)");
+
+        btnFiltrar.setText("Filtrar");
+        btnFiltrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnFiltrarActionPerformed(evt);
+            }
+        });
+
+        jTable3.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "Código", "Tipo", "Nombre", "Software", "Hardware", "Matematicas", "Definitiva", "Estado"
+            }
+        ));
+        jScrollPane2.setViewportView(jTable3);
+
+        javax.swing.GroupLayout panelListadoLayout = new javax.swing.GroupLayout(panelListado);
+        panelListado.setLayout(panelListadoLayout);
+        panelListadoLayout.setHorizontalGroup(
+            panelListadoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelListadoLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(panelListadoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 459, Short.MAX_VALUE)
+                    .addComponent(tblEstudiantes)
+                    .addGroup(panelListadoLayout.createSequentialGroup()
+                        .addComponent(lblFiltro, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(34, 34, 34)
+                        .addComponent(fldNotaLimite, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnFiltrar)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(scrollFiltro))
+                .addContainerGap())
+        );
+        panelListadoLayout.setVerticalGroup(
+            panelListadoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelListadoLayout.createSequentialGroup()
+                .addGap(33, 33, 33)
+                .addComponent(tblEstudiantes, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(panelListadoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblFiltro)
+                    .addComponent(fldNotaLimite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnFiltrar))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(scrollFiltro, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(325, 325, 325))
+        );
+
+        panelAcciones.setBackground(new java.awt.Color(255, 255, 204));
+
+        lblIncremento.setText("Cifra de incremento:");
+
+        fldIncremento.setText("(0,0 - 0,5)");
+
+        btnIncrementar.setText("Aplicar Incremento");
+        btnIncrementar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnIncrementarActionPerformed(evt);
+            }
+        });
+
+        lblCodMod.setText("Codigo a Modificar:");
+
+        lblNotaMod.setText("Nota a modificar:");
+
+        cmbNotaMod.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Software", "Hardware", "Matematicas", " " }));
+
+        fldNuevaNota.setText("                 (Nueva Nota 0,0 - 5,0)");
+        fldNuevaNota.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                fldNuevaNotaActionPerformed(evt);
+            }
+        });
+
+        btnModificar.setText("Modifica Nota");
+        btnModificar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnModificarActionPerformed(evt);
+            }
+        });
+
+        txtMensajes.setColumns(20);
+        txtMensajes.setRows(5);
+        jScrollPane3.setViewportView(txtMensajes);
+
+        javax.swing.GroupLayout panelAccionesLayout = new javax.swing.GroupLayout(panelAcciones);
+        panelAcciones.setLayout(panelAccionesLayout);
+        panelAccionesLayout.setHorizontalGroup(
+            panelAccionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.TRAILING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelAccionesLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(panelAccionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(btnIncrementar, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(panelAccionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(panelAccionesLayout.createSequentialGroup()
+                            .addComponent(lblIncremento)
+                            .addGap(12, 12, 12)
+                            .addComponent(fldIncremento, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(panelAccionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jScrollPane3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, panelAccionesLayout.createSequentialGroup()
+                                .addComponent(lblNotaMod, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(cmbNotaMod, 0, 1, Short.MAX_VALUE))
+                            .addGroup(panelAccionesLayout.createSequentialGroup()
+                                .addComponent(lblCodMod, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtCodMod, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(btnModificar, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(fldNuevaNota, javax.swing.GroupLayout.Alignment.LEADING))))
+                .addGap(19, 19, 19))
+        );
+        panelAccionesLayout.setVerticalGroup(
+            panelAccionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelAccionesLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(panelAccionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblIncremento)
+                    .addComponent(fldIncremento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnIncrementar)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(panelAccionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblCodMod)
+                    .addComponent(txtCodMod, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(panelAccionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblNotaMod)
+                    .addComponent(cmbNotaMod, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(fldNuevaNota, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnModificar)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(54, Short.MAX_VALUE))
+        );
+
+        jPanel4.setBackground(new java.awt.Color(153, 153, 255));
+
+        btnRegistro.setText("1. Registro");
+        btnRegistro.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRegistroActionPerformed(evt);
+            }
+        });
+        jPanel4.add(btnRegistro);
+
+        btnListado.setText("2. Listado");
+        btnListado.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnListadoActionPerformed(evt);
+            }
+        });
+        jPanel4.add(btnListado);
+
+        btnAcciones.setText("3. Acciones");
+        btnAcciones.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAccionesActionPerformed(evt);
+            }
+        });
+        jPanel4.add(btnAcciones);
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(6, 6, 6))
+                    .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(panelRegistro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(panelListado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(panelAcciones, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(39, 39, 39)
+                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(panelAcciones, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(panelListado, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(panelRegistro, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jPanel3.getAccessibleContext().setAccessibleName("panelCentral");
+        jPanel3.getAccessibleContext().setAccessibleDescription("");
+        panelRegistro.getAccessibleContext().setAccessibleName("panelRegistro");
+
+        getContentPane().add(jPanel1, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void cmbTipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbTipoActionPerformed
+        // TODO add your handling code here:
+        String tipo = (String) cmbTipo.getSelectedItem();
+        boolean esPosgrado = "Posgrado".equals(tipo);
+        lblCoef.setVisible(esPosgrado);
+        fldCoef.setVisible(esPosgrado);
+    }//GEN-LAST:event_cmbTipoActionPerformed
+
+    private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
+        // TODO add your handling code here:
+        // Primera vez: inicializar el arreglo con la cantidad pedida
+        if (estudiantes == null) {
+            totalEstudiantes = (int) spnCantidad.getValue();
+            if (totalEstudiantes <= 0) {
+                txtMensajes.append("Ingrese una cantidad válida.\n");
+                return;
+            }
+            estudiantes = new ModeloEstudiante[totalEstudiantes];
+        }
+
+        if (estudiantesRegistrados >= totalEstudiantes) {
+            txtMensajes.append("Ya se registraron todos los estudiantes.\n");
+            return;
+    }//GEN-LAST:event_btnRegistrarActionPerformed
+        // Leer datos
+        String nombre = txtNombre.getText().trim();
+        if (nombre.isEmpty()) {
+            txtMensajes.append("Ingrese un nombre.\n");
+            return;
+        }
+
+        double notaSoftware, notaHardware, notaMate;
+        try {
+            notaSoftware = Double.parseDouble(fldSoftware.getText().replace(",", "."));
+            notaHardware = Double.parseDouble(fldHardware.getText().replace(",", "."));
+            notaMate = Double.parseDouble(fldMate.getText().replace(",", "."));
+        } catch (NumberFormatException e) {
+            txtMensajes.append("Las notas deben ser números válidos.\n");
+            return;
+        }
+
+        String tipo = (String) cmbTipo.getSelectedItem();
+        ModeloEstudiante estudiante;
+
+        if ("Posgrado".equals(tipo)) {
+            double coef;
+            try {
+                coef = Double.parseDouble(fldCoef.getText().replace(",", "."));
+            } catch (NumberFormatException e) {
+                txtMensajes.append("Ingrese un coeficiente válido.\n");
+                return;
+            }
+            ModeloEstudiantePosgrado ep = new ModeloEstudiantePosgrado();
+            ep.setCoeficienteInvestigacion(coef);
+            estudiante = ep;
+        } else {
+            estudiante = new ModeloEstudiante();
+        }
+
+        int codigo = 21001 + estudiantesRegistrados;
+        estudiante.setCodigo(codigo);
+        estudiante.setNombre(nombre);
+        estudiante.setNotaDesarrollo1(notaSoftware);
+        estudiante.setNotaDesarrollo2(notaHardware);
+        estudiante.setNotaMatematicas(notaMate);
+
+        estudiantes[estudiantesRegistrados] = estudiante;
+        estudiantesRegistrados++;
+
+        lblCodigoAsignado.setText("Código asignado: " + codigo);
+        txtMensajes.append("Registrado: " + nombre + " | Código: " + codigo + "\n");
+
+        // Limpiar campos
+        txtNombre.setText("");
+        fldSoftware.setText("");
+        fldHardware.setText("");
+        fldMate.setText("");
+        fldCoef.setText("");
+
+        // Cuando se completan todos, ordenar y cargar tabla
+        if (estudiantesRegistrados == totalEstudiantes) {
+            ordenador.ordenarPorDefinitiva(estudiantes);
+            cargarTablaEstudiantes();
+            txtMensajes.append("Todos los estudiantes registrados. Ver pestaña Listado.\n");
+        }
+    }
+
+    private void cargarTablaEstudiantes() {
+        DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+        model.setRowCount(0); // limpiar filas anteriores
+        for (ModeloEstudiante e : estudiantes) {
+            if (e != null) {
+                model.addRow(new Object[]{
+                    e.getCodigo(),
+                    e.getTipoEstudiante(), // polimorfismo Pregrado o Posgrado
+                    e.getNombre(),
+                    e.getNotaDesarrollo1(),
+                    e.getNotaDesarrollo2(),
+                    e.getNotaMatematicas(),
+                    String.format("%.2f", e.calcularDefinitiva()), // polimorfismo
+                    e.obtenerAprobacion()
+                });
+            }
+        }
+    }
+
+    private void btnIncrementarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIncrementarActionPerformed
+        // TODO add your handling code here:
+        if (estudiantes == null) {
+            txtMensajes.append("No hay estudiantes registrados.\n");
+            return;
+        }
+        double cifra;
+        try {
+            cifra = Double.parseDouble(fldIncremento.getText().replace(",", "."));
+            if (cifra < 0.0 || cifra > 0.5) {
+                txtMensajes.append("La cifra debe estar entre 0.0 y 0.5\n");
+                return;
+            }
+        } catch (NumberFormatException e) {
+            txtMensajes.append("Ingrese una cifra válida.\n");
+            return;
+        }
+        for (ModeloEstudiante e : estudiantes) {
+            if (e != null) {
+                e.incrementarNotaDesarrollo(cifra);
+            }
+        }
+        cargarTablaEstudiantes(); // refrescar tabla con nuevas notas
+        txtMensajes.append("Notas incrementadas en " + cifra + "\n");
+    }//GEN-LAST:event_btnIncrementarActionPerformed
+
+    private void fldNuevaNotaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fldNuevaNotaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_fldNuevaNotaActionPerformed
+
+    private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
+        // TODO add your handling code here:
+        if (estudiantes == null) {
+            txtMensajes.append("No hay estudiantes registrados.\n");
+            return;
+        }
+        int codigo;
+        try {
+            codigo = Integer.parseInt(txtCodMod.getText().trim());
+        } catch (NumberFormatException e) {
+            txtMensajes.append("Ingrese un código válido.\n");
+            return;
+        }
+        double nuevaNota;
+        try {
+            nuevaNota = Double.parseDouble(fldNuevaNota.getText().replace(",", "."));
+        } catch (NumberFormatException e) {
+            txtMensajes.append("Ingrese una nota válida.\n");
+            return;
+        }
+
+        for (ModeloEstudiante e : estudiantes) {
+            if (e != null && e.getCodigo() == codigo) {
+                String notaElegida = (String) cmbNotaMod.getSelectedItem();
+                if ("Software".equals(notaElegida)) {
+                    e.setNotaDesarrollo1(nuevaNota);
+                } else if ("Hardware".equals(notaElegida)) {
+                    e.setNotaDesarrollo2(nuevaNota);
+                } else if ("Matematicas".equals(notaElegida)) {
+                    e.setNotaMatematicas(nuevaNota);
+                }
+
+                cargarTablaEstudiantes();
+                txtMensajes.append("Nota modificada para código " + codigo + "\n");
+                return;
+            }
+        }
+        txtMensajes.append("No se encontró estudiante con código " + codigo + "\n");
+    }//GEN-LAST:event_btnModificarActionPerformed
+
+    private void btnFiltrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFiltrarActionPerformed
+        // TODO add your handling code here:
+        if (estudiantes == null) {
+            txtMensajes.append("No hay estudiantes registrados aún.\n");
+            return;
+        }
+        double limite;
+        try {
+            limite = Double.parseDouble(fldNotaLimite.getText().replace(",", "."));
+        } catch (NumberFormatException e) {
+            txtMensajes.append("Ingrese una nota límite válida.\n");
+            return;
+        }
+
+        DefaultTableModel model = (DefaultTableModel) jTable3.getModel();
+        model.setRowCount(0);
+        for (ModeloEstudiante e : estudiantes) {
+            if (e != null && e.superaNotaLimite(limite)) {
+                model.addRow(new Object[]{
+                    e.getCodigo(),
+                    e.getTipoEstudiante(),
+                    e.getNombre(),
+                    e.getNotaDesarrollo1(),
+                    e.getNotaDesarrollo2(),
+                    e.getNotaMatematicas(),
+                    String.format("%.2f", e.calcularDefinitiva()),
+                    e.obtenerAprobacion()
+                });
+            }
+        }
+    }//GEN-LAST:event_btnFiltrarActionPerformed
+
+    private void btnRegistroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistroActionPerformed
+        // TODO add your handling code here:
+        panelRegistro.setVisible(true);
+        panelListado.setVisible(false);
+        panelAcciones.setVisible(false);
+    }//GEN-LAST:event_btnRegistroActionPerformed
+
+    private void btnListadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnListadoActionPerformed
+        // TODO add your handling code here:
+        panelRegistro.setVisible(false);
+        panelListado.setVisible(true);
+        panelAcciones.setVisible(false);
+    }//GEN-LAST:event_btnListadoActionPerformed
+
+    private void btnAccionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAccionesActionPerformed
+        // TODO add your handling code here:
+        panelRegistro.setVisible(false);
+        panelListado.setVisible(false);
+        panelAcciones.setVisible(true);
+    }//GEN-LAST:event_btnAccionesActionPerformed
 
     /**
      * @param args the command line arguments
@@ -78,5 +764,54 @@ public class VistaSwing extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAcciones;
+    private javax.swing.JButton btnFiltrar;
+    private javax.swing.JButton btnIncrementar;
+    private javax.swing.JButton btnListado;
+    private javax.swing.JButton btnModificar;
+    private javax.swing.JButton btnRegistrar;
+    private javax.swing.JButton btnRegistro;
+    private javax.swing.JComboBox<String> cmbNotaMod;
+    private javax.swing.JComboBox<String> cmbTipo;
+    private javax.swing.JFormattedTextField fldCoef;
+    private javax.swing.JFormattedTextField fldHardware;
+    private javax.swing.JFormattedTextField fldIncremento;
+    private javax.swing.JFormattedTextField fldMate;
+    private javax.swing.JFormattedTextField fldNotaLimite;
+    private javax.swing.JFormattedTextField fldNuevaNota;
+    private javax.swing.JFormattedTextField fldSoftware;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JTable jTable2;
+    private javax.swing.JTable jTable3;
+    private javax.swing.JLabel lblCantidad;
+    private javax.swing.JLabel lblCodMod;
+    private javax.swing.JLabel lblCodigoAsignado;
+    private javax.swing.JLabel lblCoef;
+    private javax.swing.JLabel lblFiltro;
+    private javax.swing.JLabel lblHardware;
+    private javax.swing.JLabel lblIncremento;
+    private javax.swing.JLabel lblMate;
+    private javax.swing.JLabel lblNombre;
+    private javax.swing.JLabel lblNotaMod;
+    private javax.swing.JLabel lblSoftware;
+    private javax.swing.JLabel lblTipo;
+    private javax.swing.JPanel panelAcciones;
+    private javax.swing.JPanel panelListado;
+    private javax.swing.JPanel panelRegistro;
+    private javax.swing.JScrollPane scrollFiltro;
+    private javax.swing.JSpinner spnCantidad;
+    private javax.swing.JScrollPane tblEstudiantes;
+    private javax.swing.JTextField txtCodMod;
+    private javax.swing.JTextArea txtMensajes;
+    private javax.swing.JTextField txtNombre;
     // End of variables declaration//GEN-END:variables
 }
