@@ -155,7 +155,7 @@ public class ModeloEstudiante {
         }
     }
 
-    // etiqueta del tipo de estudiante sobreescrita en hijos
+    // etiqueta del tipo de estudiante sobreescrita en hijos(ModeloEstudiantePosgrado)
     public String getTipoEstudiante() {
         return "Pregrado";
     }
