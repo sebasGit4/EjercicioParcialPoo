@@ -116,7 +116,7 @@ public class ModeloEstudiante {
         double defDesarrollo = desarrollo.calcularDefinitivaDesarrollo();
         double defMatematicas = matematicas.calcularDefinitivaMatematicas();
 
-        double definitivaTotal = (defDesarrollo * 0.55) + (defMatematicas * 0.45); 
+        double definitivaTotal = (defDesarrollo * 0.55) + (defMatematicas * 0.45);
         return definitivaTotal;
     }
 
@@ -153,6 +153,11 @@ public class ModeloEstudiante {
         } else {
             this.notaDesarrollo2 = 5.0;
         }
+    }
+
+    // etiqueta del tipo de estudiante sobreescrita en hijos
+    public String getTipoEstudiante() {
+        return "Pregrado";
     }
 
 }
